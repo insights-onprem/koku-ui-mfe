@@ -1,7 +1,8 @@
 import { Bullseye, Spinner } from '@patternfly/react-core';
-import { userAccess } from 'components/userAccess';
 import React, { lazy, Suspense } from 'react';
-import { Route, Routes as RouterRoutes } from 'react-router-dom';
+import { BrowserRouter as Router, Route, Routes as RouterRoutes } from 'react-router-dom';
+
+import { Navigation } from './components/navigation';
 
 const NotFound = lazy(() => import(/* webpackChunkName: "notFound" */ 'routes/components/page/notFound'));
 const OptimizationsBadgeStaging = lazy(
@@ -26,56 +27,60 @@ const Welcome = lazy(() => import(/* webpackChunkName: "ocpDetails" */ 'routes/c
 
 const routes = {
   ocmOverview: {
-    element: userAccess(Welcome),
+    element: Welcome,
     path: '/ocm/overview',
   },
   optimizationsBadge: {
-    element: userAccess(OptimizationsBadgeStaging),
+    element: OptimizationsBadgeStaging,
     path: '/ros/optimizations/badge',
   },
   optimizationsBreakdown: {
-    element: userAccess(OptimizationsBreakdownStaging),
+    element: OptimizationsBreakdownStaging,
     path: '/ros/optimizations/breakdown',
   },
   optimizationsDetails: {
-    element: userAccess(OptimizationsDetailsStaging),
+    element: OptimizationsDetailsStaging,
     path: '/ros/optimizations/details',
   },
   optimizationsLink: {
-    element: userAccess(OptimizationsLinkStaging),
+    element: OptimizationsLinkStaging,
     path: '/ros/optimizations/link',
   },
   optimizationsSummary: {
-    element: userAccess(OptimizationsSummaryStaging),
+    element: OptimizationsSummaryStaging,
     path: '/ros/optimizations/summary',
   },
   optimizationsTable: {
-    element: userAccess(OptimizationsTableStaging),
+    element: OptimizationsTableStaging,
     path: '/ros/optimizations/table',
   },
   welcome: {
-    element: userAccess(Welcome),
+    element: Welcome,
     path: '/',
   },
 };
 
 const Routes = () => (
-  <Suspense
-    fallback={
-      <Bullseye>
-        <Spinner size="lg" />
-      </Bullseye>
-    }
-  >
-    <RouterRoutes>
-      {Object.keys(routes).map(key => {
-        const route = routes[key];
-        return <Route key={route.path} path={route.path} element={<route.element />} />;
-      })}
-      {/* Finally, catch all unmatched routes */}
-      <Route path="*" element={<NotFound />} />
-    </RouterRoutes>
-  </Suspense>
+  <Router>
+    <Navigation>
+      <Suspense
+        fallback={
+          <Bullseye>
+            <Spinner size="lg" />
+          </Bullseye>
+        }
+      >
+        <RouterRoutes>
+          {Object.keys(routes).map(key => {
+            const route = routes[key];
+            return <Route key={route.path} path={route.path} element={<route.element />} />;
+          })}
+          {/* Finally, catch all unmatched routes */}
+          <Route path="*" element={<NotFound />} />
+        </RouterRoutes>
+      </Suspense>
+    </Navigation>
+  </Router>
 );
 
 export { routes, Routes };
