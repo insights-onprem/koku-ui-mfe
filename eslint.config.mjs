@@ -175,6 +175,7 @@ export default [{
         'prettier/prettier': 'error',
         radix: ['error', 'as-needed'],
         'react-hooks/exhaustive-deps': 0,
+        'react-hooks/set-state-in-effect': 0, // Temp workaround for 7.0.0
         'react/display-name': 0,
         'react/no-is-mounted': 0,
         'react/no-unescaped-entities': ['error', {

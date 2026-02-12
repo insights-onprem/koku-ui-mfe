@@ -1,3 +1,7 @@
+# DEPRECATED
+
+This project is no longer active. Please see the [koku-ui-ros README][koku-ui-ros-readme] in the Koku UI monorepo.
+
 # Koku microfrontend (MFE) with Module Federation
 
 [![Apache 2.0][license-badge]](https://github.com/project-koku/koku-ui-mfe/blob/main/LICENSE)
@@ -55,7 +59,7 @@ npm test
 
 ## Running Koku MFE against a hosted Koku API, using webpack proxy
 
-Note that this approach currently supports the Insights stage-beta, stage-stable, prod-beta, and prod-stable environments.
+Note that this approach currently supports only the Insights stage environment.
 
 1. Start development server
 ```
@@ -64,14 +68,14 @@ npm start
 
 Follow the prompts that follow.
 
-* Do you want to use local api? `no`
 * Which platform environment you want to use `stage`
-* Which Chrome environment you want to use? `beta`
 
 2. Open the following URL
 ```
-https://stage.foo.redhat.com:1337/beta/staging/cost-management
+https://stage.foo.redhat.com:1337/staging/cost-management
 ```
+
+Note: Must log in with a user that has Cost Management permissions
 
 ### Running Koku MFE with local Cloud Services Backend
 
@@ -128,6 +132,7 @@ This [RELEASE][release-doc] doc describes how to release Koku MFE to each stagin
 [codecov-badge]: https://codecov.io/gh/project-koku/koku-ui-mfe/graph/badge.svg?token=1hjFIy1cRe
 [Jira]: https://issues.redhat.com/projects/COST/
 [koku-ui-readme]: https://github.com/project-koku/koku-ui#readme
+[koku-ui-ros-readme]: https://github.com/project-koku/koku-ui/blob/main/apps/koku-ui-ros/README.md
 [license-badge]: https://img.shields.io/github/license/project-koku/koku-ui-mfe.svg?longCache=true
 [nodejs]: https://nodejs.org/en/
 [npm]: https://www.npmjs.com/
